@@ -27,7 +27,7 @@ jobs:
 
       - name: Extract the modular game source into the project folder
         run: |
-          base64 --decode mochi-moon-cafe-source.zip.b64 > /tmp/mochi-moon-cafe.zip
+          cp mochi-moon-cafe-source.zip.b64 /tmp/mochi-moon-cafe.zip
           rm -rf mochi-moon-cafe
           mkdir -p mochi-moon-cafe
           unzip -q /tmp/mochi-moon-cafe.zip -d mochi-moon-cafe
