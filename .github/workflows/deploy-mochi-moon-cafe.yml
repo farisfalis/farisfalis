@@ -1,0 +1,58 @@
+name: Deploy Mochi Moon Cafe
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mochi-moon-cafe-source.zip.b64"
+      - ".github/workflows/deploy-mochi-moon-cafe.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract the modular game source into the project folder
+        run: |
+          base64 --decode mochi-moon-cafe-source.zip.b64 > /tmp/mochi-moon-cafe.zip
+          rm -rf mochi-moon-cafe
+          mkdir -p mochi-moon-cafe
+          unzip -q /tmp/mochi-moon-cafe.zip -d mochi-moon-cafe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mochi-moon-cafe
+          if ! git diff --cached --quiet; then
+            git commit -m "Organize Mochi Moon Cafe into modular source files"
+            git push
+          fi
+
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build Pages artifact
+        run: |
+          mkdir -p site
+          cp -R mochi-moon-cafe site/mochi-moon-cafe
+          touch site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
