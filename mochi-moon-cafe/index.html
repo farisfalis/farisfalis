@@ -22,27 +22,32 @@
  </div>
 </header>
 <div class="workspace">
- <main class="mainstage"><canvas id="cafeCanvas" aria-label="Illustrated café scene"></canvas></main>
+ <main class="mainstage" id="cafeScene" aria-label="Mochi Moon Café illustrated scene">
+  <div class="scene-backdrop asset-frame"><img src="assets/cafe-bg.png" alt="Mochi Moon Café interior" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="missing-art" hidden>Missing image: assets/cafe-bg.png</div></div>
+  <div class="scene-sign">MOCHI MOON <small>CAFÉ</small></div>
+  <div class="scene-decor" id="sceneDecor"></div>
+  <div class="scene-customers" id="sceneCustomers"></div>
+  <div class="scene-counter"><span>MOCHI MOON CAFÉ</span></div>
+ </main>
  <aside class="sidepanel">
   <section class="card orders"><h2>Customer orders</h2><div id="orderList"></div></section>
   <section class="card progresscard"><h2>Café progress</h2><div class="progressline"><span>Reputation</span><b id="rep">70</b></div><div class="meter"><i id="repFill" style="width:70%"></i></div><div class="progressline"><span>Guests served</span><b id="served">0</b></div><div class="progressline"><span>Recipes</span><b id="recipeCount">3</b></div><div class="progressline"><span>Tables</span><b id="tablesCount">2</b></div></section>
  </aside>
 </div>
 <section class="dock">
- <article class="station"><div class="stationhead"><svg viewBox="0 0 32 32"><path d="M5 18h22v9H5z" fill="#D4A373" stroke="#3E2723" stroke-width="1.5"/><path d="M8 18V9q0-4 8-4t8 4v9" fill="#F4ACB7" stroke="#3E2723" stroke-width="1.5"/><path d="M12 12h8M13 2q-3-3 0-5M20 2q-3-3 0-5" fill="none" stroke="#8C6A5D" stroke-width="1.5" stroke-linecap="round"/></svg>Mochi steamer</div><div class="stationcontent"><select class="select" id="recipeSelect" aria-label="Select recipe"></select><button class="action dockaction" id="prepBtn">Prepare</button></div></article>
+ <article class="station"><div class="stationhead"><img class="station-art" src="assets/station-steamer.png" alt="Mochi steamer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="missing-inline" hidden>Missing: station-steamer.png</span>Mochi steamer</div><div class="stationcontent"><select class="select" id="recipeSelect" aria-label="Select recipe"></select><button class="action dockaction" id="prepBtn">Prepare</button></div></article>
  <article class="station"><div class="stationhead"><svg viewBox="0 0 32 32"><path d="M8 6h16l-2 20H10z" fill="#E9C46A" stroke="#3E2723" stroke-width="1.5"/><path d="M11 12h10M12 17h8" stroke="#8C6A5D" stroke-width="1.5"/><path d="M24 11h3q4 0 2 5t-6 3" fill="none" stroke="#3E2723" stroke-width="1.5"/></svg>Tea brewer</div><div class="stationcontent"><div class="progresswrap"><b id="cookTitle">Waiting for order</b><small id="cookText">Prepare a dish to begin</small><div class="stationmeter"><i id="cookFill"></i></div></div><button class="action dockaction" id="cookBtn" disabled>Cook</button></div></article>
  <article class="station"><div class="stationhead"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="20" rx="13" ry="7" fill="#fff" stroke="#3E2723" stroke-width="1.5"/><ellipse cx="16" cy="18" rx="9" ry="4" fill="#F4ACB7" stroke="#8C6A5D" stroke-width="1.2"/><circle cx="12" cy="17" r="1" fill="#8C6A5D"/><circle cx="18" cy="19" r="1" fill="#8C6A5D"/></svg>Plating counter</div><div class="stationcontent"><div class="progresswrap"><b id="plateTitle">No plated dish</b><small id="plateText">Cook a dish first</small></div><button class="action green dockaction" id="serveBtn" disabled>Serve</button></div></article>
 </section>
 <nav class="nav">
- <button class="navbtn active" data-panel="cafe">Café</button>
- <button class="navbtn" data-panel="recipes">Recipes</button>
- <button class="navbtn" data-panel="shop">Shop</button>
- <button class="navbtn" data-panel="goals">Goals</button>
+ <button class="navbtn active" data-panel="cafe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 11 9-8 9 8v9H3zM9 20v-6h6v6"/></svg>Café</button>
+ <button class="navbtn" data-panel="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg>Recipes</button>
+ <button class="navbtn" data-panel="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16l-1 13H5zM3 8l2-5h14l2 5M9 12v5M15 12v5"/></svg>Shop</button>
+ <button class="navbtn" data-panel="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Goals</button>
 </nav>
 </div>
 <div class="overlay" id="overlay"><div class="drawer"><div class="drawerhead"><h2 id="drawerTitle">Café</h2><button class="close" id="closeDrawer" aria-label="Close">×</button></div><div class="drawerbody" id="drawerBody"></div></div></div>
 <script src="js/data.js"></script>
-<script src="js/art.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
